@@ -24,14 +24,14 @@ public class TodoService {
 
     public Todo toggle(Long id) {
         Todo todo = repository.findById(id)
-            .orElseThrow(() -> new RuntimeException("Todo not found: " + id));
+            .orElseThrow(() -> new TodoNotFoundException(id));
         todo.setDone(!todo.isDone());
         return repository.save(todo);
     }
 
     public void delete(Long id) {
         if (!repository.existsById(id)) {
-            throw new RuntimeException("Todo not found: " + id);
+            throw new TodoNotFoundException(id);
         }
         repository.deleteById(id);
     }
