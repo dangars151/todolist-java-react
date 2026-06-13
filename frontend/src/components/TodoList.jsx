@@ -1,17 +1,18 @@
 import TodoItem from './TodoItem'
 
-export default function TodoList({ todos, onToggle, onDelete }) {
+export default function TodoList({ todos, onToggle, onDelete, onEdit }) {
   if (todos.length === 0) {
-    return <p>No todos yet. Add one above!</p>
+    return <p className="empty-state">No todos yet — add one above!</p>
   }
   return (
-    <ul style={{ listStyle: 'none', padding: 0 }}>
+    <ul className="todo-list">
       {todos.map(todo => (
         <TodoItem
           key={todo.id}
           todo={todo}
           onToggle={onToggle}
           onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </ul>

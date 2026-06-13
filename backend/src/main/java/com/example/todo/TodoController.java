@@ -32,8 +32,8 @@ public class TodoController {
     }
 
     @PutMapping("/{id}")
-    public Todo toggle(@PathVariable Long id) {
-        return service.toggle(id);
+    public Todo update(@PathVariable Long id, @RequestBody Map<String, String> body) {
+        return service.update(id, body.get("title"), Boolean.parseBoolean(body.get("done")));
     }
 
     @DeleteMapping("/{id}")

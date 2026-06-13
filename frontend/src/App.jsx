@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
 import AddTodo from './components/AddTodo'
 import TodoList from './components/TodoList'
+import EditModal from './components/EditModal'
 
 const API = 'http://localhost:8080/api/todos'
 
 export default function App() {
   const [todos, setTodos] = useState([])
   const [error, setError] = useState(null)
+  const [editingTodo, setEditingTodo] = useState(null)
 
   useEffect(() => {
     fetch(API)
@@ -26,10 +28,14 @@ export default function App() {
       .catch(() => setError('Failed to add todo.'))
   }
 
-  function toggleTodo(id) {
-    fetch(`${API}/${id}`, { method: 'PUT' })
+  function toggleTodo(todo) {
+    fetch(`${API}/${todo.id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: todo.title, done: String(!todo.done) })
+    })
       .then(res => res.json())
-      .then(updated => setTodos(prev => prev.map(t => t.id === id ? updated : t)))
+      .then(updated => setTodos(prev => prev.map(t => t.id === todo.id ? updated : t)))
       .catch(() => setError('Failed to update todo.'))
   }
 
@@ -42,12 +48,41 @@ export default function App() {
       .catch(() => setError('Failed to delete todo.'))
   }
 
+  function editTodo(id, title, done) {
+    fetch(`${API}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, done: String(done) })
+    })
+      .then(res => res.json())
+      .then(updated => {
+        setTodos(prev => prev.map(t => t.id === id ? updated : t))
+        setEditingTodo(null)
+      })
+      .catch(() => setError('Failed to edit todo.'))
+  }
+
+  const pending = todos.filter(t => !t.done).length
+
   return (
-    <div style={{ maxWidth: '500px', margin: '40px auto', fontFamily: 'sans-serif' }}>
-      <h1>Todo List</h1>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+    <div className="app">
+      <header className="app-header">
+        <h1 className="app-title">Todo List</h1>
+        <p className="app-meta">{pending} task{pending !== 1 ? 's' : ''} remaining</p>
+      </header>
+
+      {error && <p className="error-msg">{error}</p>}
+
       <AddTodo onAdd={addTodo} />
-      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} onEdit={setEditingTodo} />
+
+      {editingTodo && (
+        <EditModal
+          todo={editingTodo}
+          onSave={editTodo}
+          onClose={() => setEditingTodo(null)}
+        />
+      )}
     </div>
   )
 }

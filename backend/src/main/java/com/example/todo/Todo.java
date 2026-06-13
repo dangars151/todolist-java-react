@@ -26,4 +26,5 @@ public class Todo {
 
     public boolean isDone() { return done; }
     public void setDone(boolean done) { this.done = done; }
+    public void update(String title, boolean done) { this.title = title; this.done = done; }
 }

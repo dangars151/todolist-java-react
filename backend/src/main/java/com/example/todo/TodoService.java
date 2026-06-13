@@ -22,6 +22,13 @@ public class TodoService {
         return repository.save(todo);
     }
 
+    public Todo update(Long id, String title, boolean done) {
+        Todo todo = repository.findById(id)
+            .orElseThrow(() -> new TodoNotFoundException(id));
+        todo.update(title, done);
+        return repository.save(todo);
+    }
+
     public Todo toggle(Long id) {
         Todo todo = repository.findById(id)
             .orElseThrow(() -> new TodoNotFoundException(id));

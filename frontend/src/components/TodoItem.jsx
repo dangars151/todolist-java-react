@@ -1,15 +1,19 @@
-export default function TodoItem({ todo, onToggle, onDelete }) {
+export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
   return (
-    <li style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 0' }}>
+    <li className="todo-item">
       <input
+        className="todo-checkbox"
         type="checkbox"
         checked={todo.done}
-        onChange={() => onToggle(todo.id)}
+        onChange={() => onToggle(todo)}
       />
-      <span style={{ textDecoration: todo.done ? 'line-through' : 'none', flex: 1 }}>
+      <span className={`todo-title${todo.done ? ' is-done' : ''}`}>
         {todo.title}
       </span>
-      <button onClick={() => onDelete(todo.id)}>Delete</button>
+      <div className="todo-actions">
+        <button className="btn-action" onClick={() => onEdit(todo)}>Edit</button>
+        <button className="btn-action danger" onClick={() => onDelete(todo.id)}>Delete</button>
+      </div>
     </li>
   )
 }
