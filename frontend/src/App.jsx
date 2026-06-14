@@ -32,7 +32,7 @@ export default function App() {
     fetch(`${API}/${todo.id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: todo.title, done: String(!todo.done) })
+      body: JSON.stringify({ title: todo.title, done: String(!todo.done), startDate: todo.startDate || null, endDate: todo.endDate || null })
     })
       .then(res => res.json())
       .then(updated => setTodos(prev => prev.map(t => t.id === todo.id ? updated : t)))

@@ -41,6 +41,7 @@ export default function EditModal({ todo, onSave, onClose }) {
                 className="date-input"
                 type="date"
                 value={endDate}
+                min={startDate || undefined}
                 onChange={e => setEndDate(e.target.value)}
               />
             </div>

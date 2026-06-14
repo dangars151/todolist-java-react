@@ -4,11 +4,18 @@ function formatDate(dateStr) {
   return `${day}/${month}/${year}`
 }
 
+function isOverdue(endDate) {
+  if (!endDate) return false
+  const today = new Date().toISOString().split('T')[0]
+  return endDate < today
+}
+
 export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
   const hasDates = todo.startDate || todo.endDate
+  const overdue = !todo.done && isOverdue(todo.endDate)
 
   return (
-    <li className="todo-item">
+    <li className={`todo-item${overdue ? ' is-overdue' : ''}`}>
       <input
         className="todo-checkbox"
         type="checkbox"

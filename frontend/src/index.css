@@ -215,6 +215,15 @@ body {
   box-shadow: 0 2px 12px rgba(0,0,0,0.07);
 }
 
+.todo-item.is-overdue {
+  border-color: #F0C4B0;
+  background: #FEF8F6;
+}
+
+.todo-item.is-overdue .todo-dates {
+  color: var(--accent);
+}
+
 /* Custom round checkbox */
 .todo-checkbox {
   -webkit-appearance: none;
