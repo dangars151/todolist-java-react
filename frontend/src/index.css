@@ -216,12 +216,18 @@ body {
 }
 
 .todo-item.is-overdue {
-  border-color: #F0C4B0;
-  background: #FEF8F6;
+  border-color: #E07050;
+  background: #FDF0EB;
+  box-shadow: 0 0 0 1px #E07050, var(--shadow-sm);
 }
 
 .todo-item.is-overdue .todo-dates {
-  color: var(--accent);
+  color: #B03A18;
+  font-weight: 500;
+}
+
+.todo-item.is-overdue .todo-title {
+  color: #8B2A10;
 }
 
 /* Custom round checkbox */
