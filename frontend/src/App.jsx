@@ -17,11 +17,11 @@ export default function App() {
       .catch(() => setError('Could not load todos. Is the backend running?'))
   }, [])
 
-  function addTodo(title) {
+  function addTodo(title, startDate, endDate) {
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title })
+      body: JSON.stringify({ title, startDate: startDate || null, endDate: endDate || null })
     })
       .then(res => res.json())
       .then(todo => setTodos(prev => [...prev, todo]))
@@ -48,11 +48,11 @@ export default function App() {
       .catch(() => setError('Failed to delete todo.'))
   }
 
-  function editTodo(id, title, done) {
+  function editTodo(id, title, done, startDate, endDate) {
     fetch(`${API}/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title, done: String(done) })
+      body: JSON.stringify({ title, done: String(done), startDate: startDate || null, endDate: endDate || null })
     })
       .then(res => res.json())
       .then(updated => {

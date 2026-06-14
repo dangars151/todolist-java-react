@@ -41,7 +41,7 @@ class TodoControllerTest {
         todo.setId(1L);
         todo.setTitle("Buy groceries");
 
-        when(service.create("Buy groceries")).thenReturn(todo);
+        when(service.create("Buy groceries", null, null)).thenReturn(todo);
 
         mockMvc.perform(post("/api/todos")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -53,15 +53,17 @@ class TodoControllerTest {
     }
 
     @Test
-    void toggle_returnsUpdatedTodo() throws Exception {
+    void update_returnsUpdatedTodo() throws Exception {
         Todo todo = new Todo();
         todo.setId(1L);
         todo.setTitle("Buy groceries");
         todo.setDone(true);
 
-        when(service.toggle(1L)).thenReturn(todo);
+        when(service.update(1L, "Buy groceries", true, null, null)).thenReturn(todo);
 
-        mockMvc.perform(put("/api/todos/1"))
+        mockMvc.perform(put("/api/todos/1")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(Map.of("title", "Buy groceries", "done", "true"))))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.done").value(true));
     }

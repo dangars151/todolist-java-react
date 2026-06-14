@@ -16,16 +16,18 @@ public class TodoService {
         return repository.findAll();
     }
 
-    public Todo create(String title) {
+    public Todo create(String title, String startDate, String endDate) {
         Todo todo = new Todo();
         todo.setTitle(title);
+        todo.setStartDate(startDate);
+        todo.setEndDate(endDate);
         return repository.save(todo);
     }
 
-    public Todo update(Long id, String title, boolean done) {
+    public Todo update(Long id, String title, boolean done, String startDate, String endDate) {
         Todo todo = repository.findById(id)
             .orElseThrow(() -> new TodoNotFoundException(id));
-        todo.update(title, done);
+        todo.update(title, done, startDate, endDate);
         return repository.save(todo);
     }
 

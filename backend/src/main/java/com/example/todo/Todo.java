@@ -15,6 +15,9 @@ public class Todo {
 
     private boolean done = false;
 
+    private String startDate;
+    private String endDate;
+
     // Required by JPA
     public Todo() {}
 
@@ -26,5 +29,16 @@ public class Todo {
 
     public boolean isDone() { return done; }
     public void setDone(boolean done) { this.done = done; }
-    public void update(String title, boolean done) { this.title = title; this.done = done; }
+    public void update(String title, boolean done, String startDate, String endDate) { 
+        this.title = title; 
+        this.done = done; 
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
+    public String getStartDate() { return startDate; }
+    public void setStartDate(String startDate) { this.startDate = startDate; }
+
+    public String getEndDate() { return endDate; }
+    public void setEndDate(String endDate) { this.endDate = endDate; }
 }
